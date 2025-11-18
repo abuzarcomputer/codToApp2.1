@@ -99,7 +99,7 @@ html {
 .stagger-2 { transition-delay: 0.2s; }
 .stagger-3 { transition-delay: 0.3s; }
 .stagger-4 { transition-delay: 0.4s; }
-}
+
 
 .action-btn:hover, .template-btn:hover, .file-upload-btn:hover, .build-action-btn:hover {
     transform: translateY(-2px);
