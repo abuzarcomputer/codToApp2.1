@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code → App Converter</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="top-navbar">
+        <div class="nav-container">
+            <h1 class="nav-title"><i class="fas fa-code"></i> Code → App Converter</h1>
+            <button id="hamburger-menu" class="hamburger-btn" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="nav-links">
+                <a href="#home" class="nav-link" data-page="home">Home</a>
+                <a href="#editor" class="nav-link" data-page="editor">Editor</a>
+                <a href="#dashboard" class="nav-link" data-page="dashboard">Dashboard</a>
+                <a href="#build-status" class="nav-link" data-page="build-status">Build Status</a>
+                <a href="#download" class="nav-link" data-page="download">Download</a>
+            </div>
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page active">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Transform Code into Apps</h1>
+                <p class="hero-subtitle">Convert your HTML, CSS, and JavaScript into live web applications instantly. No setup required.</p>
+                <button id="start-converting-btn" class="cta-btn">
+                    <i class="fas fa-rocket"></i> Start Converting Code
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="code-preview">
+                    <div class="code-line"><span class="code-keyword"><div</span> <span class="code-attr">class</span>=<span class="code-string">"hello"</span><span class="code-keyword">></span>Hello World<span class="code-keyword"></div></span></div>
+                    <div class="code-line"><span class="code-keyword">.hello</span> { <span class="code-prop">color:</span> <span class="code-value">#00d4ff</span>; }</div>
+                    <div class="code-line"><span class="code-keyword">console</span>.<span class="code-method">log</span>(<span class="code-string">'App Ready!'</span>);</div>
+                </div>
+                <div class="arrow-animation">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="app-preview-mock">
+                    <div class="mock-header">Live Preview</div>
+                    <div class="mock-content">
+                        <div class="mock-element">Hello World</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <h2>How It Works</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Convert Code</h3>
+                    <p>Paste your HTML, CSS, or JavaScript code into our editor and watch it transform.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Build App</h3>
+                    <p>See your code come to life in a live preview with instant updates.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-download"></i>
+                    </div>
+                    <h3>Download</h3>
+                    <p>Export your creation as a standalone file when you're ready.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Editor Page -->
+    <div id="editor-page" class="page">
+        <div class="main-container">
+            <aside class="sidebar">
+                <div class="sidebar-content">
+                    <h3><i class="fas fa-edit"></i> Code Editor</h3>
+                    <p>Build your web app with HTML, CSS, and JavaScript.</p>
+
+                    <div class="target-selection">
+                        <h4>Target Platform</h4>
+                        <div class="target-options">
+                            <label class="target-option">
+                                <input type="radio" name="target" value="web" checked>
+                                <span><i class="fas fa-globe"></i> Web App (PWA)</span>
+                            </label>
+                            <label class="target-option">
+                                <input type="radio" name="target" value="android">
+                                <span><i class="fab fa-android"></i> Android App (APK)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="file-upload">
+                        <h4>Import Files</h4>
+                        <input type="file" id="file-input" accept=".html,.css,.js,.zip" multiple>
+                        <label for="file-input" class="file-upload-btn">
+                            <i class="fas fa-upload"></i> Choose Files
+                        </label>
+                    </div>
+
+                    <div class="sample-templates">
+                        <h4>Sample Templates</h4>
+                        <button id="download-html-template" class="template-btn">
+                            <i class="fas fa-download"></i> HTML Template
+                        </button>
+                        <button id="download-css-template" class="template-btn">
+                            <i class="fas fa-download"></i> CSS Template
+                        </button>
+                        <button id="download-js-template" class="template-btn">
+                            <i class="fas fa-download"></i> JS Template
+                        </button>
+                    </div>
+
+                    <div class="sidebar-actions">
+                        <button id="clear-btn" class="action-btn"><i class="fas fa-trash"></i> Clear All</button>
+                        <button id="validate-btn" class="action-btn"><i class="fas fa-check"></i> Validate</button>
+                        <button id="build-btn" class="build-btn"><i class="fas fa-hammer"></i> Build App</button>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <section class="editor-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-code"></i> Code Editor</h2>
+                        <div class="editor-tabs">
+                            <button class="tab-btn active" data-tab="html">HTML</button>
+                            <button class="tab-btn" data-tab="css">CSS</button>
+                            <button class="tab-btn" data-tab="js">JavaScript</button>
+                        </div>
+                    </div>
+                    <div class="editor-container">
+                        <div id="html-editor" class="code-editor active">
+                            <textarea id="html-input" placeholder="Enter your HTML code here..."></textarea>
+                        </div>
+                        <div id="css-editor" class="code-editor">
+                            <textarea id="css-input" placeholder="Enter your CSS code here..."></textarea>
+                        </div>
+                        <div id="js-editor" class="code-editor">
+                            <textarea id="js-input" placeholder="Enter your JavaScript code here..."></textarea>
+                        </div>
+                    </div>
+                </section>
+                <section class="preview-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-eye"></i> Live Preview</h2>
+                        <button id="fullscreen-btn" class="fullscreen-btn"><i class="fas fa-expand"></i></button>
+                    </div>
+                    <iframe id="app-preview" title="App Preview" sandbox="allow-scripts allow-same-origin"></iframe>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Build Status Page -->
+    <div id="build-status-page" class="page">
+        <div class="build-container">
+            <div class="build-header">
+                <h1><i class="fas fa-cog fa-spin"></i> Build Status</h1>
+                <p>Building your app...</p>
+            </div>
+
+            <div class="build-steps">
+                <div class="step" data-step="queued">
+                    <div class="step-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Queued</h3>
+                        <p>Waiting in build queue</p>
+                    </div>
+                </div>
+                <div class="step" data-step="building">
+                    <div class="step-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Building</h3>
+                        <p>Compiling your code</p>
+                    </div>
+                </div>
+                <div class="step" data-step="optimizing">
+                    <div class="step-icon">
+                        <i class="fas fa-compress"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Optimizing</h3>
+                        <p>Minifying and optimizing assets</p>
+                    </div>
+                </div>
+                <div class="step" data-step="packaging">
+                    <div class="step-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Packaging</h3>
+                        <p>Creating final package</p>
+                    </div>
+                </div>
+                <div class="step" data-step="ready">
+                    <div class="step-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="step-content">
+                        <h3>Ready</h3>
+                        <p>Build completed successfully</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+                <div class="progress-text">0%</div>
+            </div>
+
+            <div class="logs-section">
+                <h3><i class="fas fa-terminal"></i> Build Logs</h3>
+                <div class="logs-container">
+                    <div id="build-logs" class="logs-output"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download Page -->
+    <div id="download-page" class="page">
+        <div class="download-container">
+            <div class="download-header">
+                <h1><i class="fas fa-download"></i> Download Your App</h1>
+                <p>Your app has been built successfully!</p>
+            </div>
+
+            <div class="artifact-display">
+                <div class="artifact-icon">
+                    <i class="fas fa-file-archive" id="artifact-icon"></i>
+                </div>
+                <div class="artifact-info">
+                    <h3 id="artifact-name">app.zip</h3>
+                    <div class="artifact-details">
+                        <span class="artifact-size" id="artifact-size">2.3 MB</span>
+                        <span class="artifact-date" id="artifact-date">Built on Dec 15, 2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="download-actions">
+                <button id="download-artifact-btn" class="download-btn">
+                    <i class="fas fa-download"></i> Download
+                </button>
+                <button id="copy-link-btn" class="copy-btn">
+                    <i class="fas fa-link"></i> Copy Link
+                </button>
+                <button id="rebuild-btn" class="rebuild-btn">
+                    <i class="fas fa-redo"></i> Rebuild
+                </button>
+                <button id="delete-build-btn" class="delete-btn">
+                    <i class="fas fa-trash"></i> Delete
+                </button>
+            </div>
+
+            <div class="build-info">
+                <h3>Build Information</h3>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Platform:</span>
+                        <span class="info-value" id="build-platform">Web App (PWA)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Build Time:</span>
+                        <span class="info-value" id="build-time">45 seconds</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Version:</span>
+                        <span class="info-value" id="build-version">1.0.0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Status:</span>
+                        <span class="info-value success">Ready</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard-page" class="page">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <h1><i class="fas fa-tachometer-alt"></i> Build Dashboard</h1>
+                <p>Manage all your app builds</p>
+            </div>
+
+            <div class="dashboard-actions">
+                <button id="clear-all-builds-btn" class="clear-all-btn">
+                    <i class="fas fa-trash-alt"></i> Clear All Builds
+                </button>
+            </div>
+
+            <div class="builds-list" id="builds-list">
+                <!-- Builds will be populated here -->
+            </div>
+
+            <!-- Logs Modal -->
+            <div id="logs-modal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3><i class="fas fa-terminal"></i> Build Logs</h3>
+                        <button class="close-modal-btn">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="modal-logs" class="logs-container">
+                            <!-- Logs will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Code → App Converter. Built with <i class="fas fa-heart"></i></p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
